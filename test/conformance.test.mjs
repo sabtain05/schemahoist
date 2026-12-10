@@ -353,6 +353,26 @@ test("flattens allOf and converts oneOf to anyOf", () => {
   assert.deepEqual(result.properties.choice.anyOf, [{ type: "string" }, { type: "integer" }]);
 });
 
+test("rejects allOf schemas with incompatible types instead of broadening them", () => {
+  const schema = {
+    type: "object",
+    properties: {
+      value: {
+        allOf: [{ type: "string" }, { type: "number" }]
+      }
+    },
+    required: ["value"]
+  };
+
+  assert.throws(
+    () => normalizeSchema(schema, { target: "mcp" }),
+    {
+      name: "TypeError",
+      message: "Cannot merge schemas with incompatible types: string and number"
+    }
+  );
+});
+
 test("handles Draft-04 boolean exclusiveMinimum/exclusiveMaximum and prefixItems tuples", () => {
   const schema = {
     type: "object",

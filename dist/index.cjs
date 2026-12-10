@@ -61,7 +61,8 @@ function it(a,b){
 if(a===undefined)return b;
 if(b===undefined)return a;
 const la=isArr(a)?a:[a],lb=isArr(b)?b:[b],c=la.filter((t)=>lb.includes(t));
-return !c.length?b:c.length===1?c[0]:c;
+if(!c.length)throw new TypeError(`Cannot merge schemas with incompatible types: ${la.join(" | ")} and ${lb.join(" | ")}`);
+return c.length===1?c[0]:c;
 }
 function mergeSchemas(ss){
 const m={},ds=[],rq=new Set(),pr={};let hp=false;

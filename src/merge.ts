@@ -17,7 +17,9 @@ function intersectTypes(
   const listB = Array.isArray(b) ? b : [b];
   const common = listA.filter((t) => listB.includes(t));
   if (common.length === 0) {
-    return b;
+    throw new TypeError(
+      `Cannot merge schemas with incompatible types: ${listA.join(" | ")} and ${listB.join(" | ")}`
+    );
   }
   return common.length === 1 ? common[0] : common;
 }

@@ -82,6 +82,8 @@ Normalized `openai-strict` output:
 
 Compiles `schema` into a fresh, normalized JSON Schema object for the selected provider.
 
+When flattening `allOf`, incompatible type constraints throw a `TypeError` rather than being reduced to one type.
+
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `target` | `"openai-strict" \| "anthropic" \| "gemini" \| "mcp"` | Required | Target LLM provider or MCP dialect. |
